@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CBSE Secondary School Examination Result 2026</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f2f2f2;
+    overflow-x:hidden;
+}
+
+.cbse-top{
+    background:#18b6b6;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:8px 15px;
+    flex-wrap:wrap;
+}
+
+.cbse-left{
+    display:flex;
+    align-items:center;
+}
+
+.cbse-left img{
+    height:55px;
+    margin-right:10px;
+    max-width:100%;
+}
+
+.cbse-text .hindi{
+    font-size:18px;
+    font-weight:bold;
+}
+
+.cbse-text .english{
+    font-size:16px;
+}
+
+.cbse-right{
+    font-size:14px;
+}
+
+/* Header */
+.header{
+    background:#ffffff;
+    color:#1e3aa8;
+    text-align:center;
+    padding:16px 10px;
+    font-weight:700;
+    letter-spacing:1px;
+    border-top:4px solid #1e3aa8;
+    border-bottom:4px solid #1e3aa8;
+    box-shadow:0 2px 4px rgba(0,0,0,0.1);
+}
+
+.header .main-title{
+    font-size:24px;
+    text-transform:uppercase;
+}
+
+.header .sub-title{
+    font-size:18px;
+    font-weight:600;
+    margin-top:6px;
+    text-transform:none;
+}
+
+.container{
+    max-width:900px;
+    width:95%;
+    background:white;
+    margin:20px auto;
+    padding:20px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+/* Mobile friendly input */
+input{
+    padding:10px;
+    width:100%;
+    max-width:300px;
+}
+
+button{
+    padding:10px 15px;
+    background:#1e3aa8;
+    color:white;
+    border:none;
+    cursor:pointer;
+    margin-top:8px;
+}
+
+.details p{
+    margin:4px 0;
+    font-size:14px;
+}
+
+/* Responsive table */
+.marks-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+    margin-top:15px;
+    display:block;
+    overflow-x:auto;
+}
+
+.marks-table th,
+.marks-table td{
+    border:1px solid black;
+    padding:8px;
+    text-align:center;
+    white-space:nowrap;
+}
+
+.table-header th{
+    background:#1e3aa8;
+    color:white;
+}
+
+.marks-table tbody tr{
+    background:#e6e6e6;
+}
+
+.additional-row td{
+    background:#dcdcdc;
+    font-weight:bold;
+}
+
+.result-row{
+    background:#1e3aa8;
+    color:white;
+    font-weight:bold;
+    text-align:left;
+    padding-left:10px;
+}
+
+/* Small screen adjustment */
+@media(max-width:600px){
+    .cbse-text .hindi{ font-size:14px; }
+    .cbse-text .english{ font-size:12px; }
+    .cbse-left img{ height:40px; }
+
+    .header .main-title{ font-size:18px; }
+    .header .sub-title{ font-size:14px; }
+
+    .container{
+        width:100%;
+        margin:10px 0;
+        border-radius:0;
+    }
+}
+
+@media print{
+    #searchBox, button{
+        display:none;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cbse-top">
+    <div class="cbse-left">
+        <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/84/Central_Board_of_Secondary_Education_logo.png/120px-Central_Board_of_Secondary_Education_logo.png">
+        <div class="cbse-text">
+            <div class="hindi">केंद्रीय माध्यमिक शिक्षा बोर्ड</div>
+            <div class="english">Central Board of Secondary Education</div>
+        </div>
+    </div>
+    <div class="cbse-right">
+        http://cbseresults.nic.in
+    </div>
+</div>
+
+<div class="header">
+    <div class="main-title">
+        CENTRAL BOARD OF SECONDARY EDUCATION
+    </div>
+    <div class="sub-title">
+        Secondary School education (Class X) 2026
+    </div>
+</div>
+
+<div class="container">
+
+<div id="searchBox">
+<center>
+<h3>Enter Roll Number</h3>
+<input type="text" id="roll">
+<button onclick="showResult()">Submit</button>
+</center>
+</div>
+
+<div id="resultBox" style="display:none;">
+<div class="details" id="details"></div>
+
+<table class="marks-table">
+
+<tr class="table-header">
+<th>SUB CODE</th>
+<th>SUB NAME</th>
+<th>THEORY</th>
+<th>I.A / PRACTICAL</th>
+<th>TOTAL</th>
+<th>POSITIONAL GRADE</th>
+</tr>
+
+<tbody id="mainSubjects"></tbody>
+
+<tr class="additional-row">
+<td colspan="6">ADDITIONAL SUBJECT</td>
+</tr>
+
+<tbody id="additionalSubject"></tbody>
+
+<tr>
+<td colspan="6" class="result-row" id="finalResult"></td>
+</tr>
+
+</table>
+
+<br>
+<center>
+<button onclick="window.print()">Print</button>
+</center>
+
+</div>
+</div>
+
+<script>
+
+let students={
+"29161197":{name:"AYUSH KUMAR CHOUBEY",mother:"ANKITA DEVI",father:"AKHILESH KUMAR CHOUBEYr",dob:"01/03/2010",school:"R.K PUBLIC SCHOOL,SONPURWA GARHWA",
+marks:[[ "184","ENGLISH LNG & LIT",62,20 ],[ "085","HINDI COURSE-B",54,20 ],[ "241","MATHEMATICS ",56,20 ],[ "086","SCIENCE",50,20 ],[ "087","SOCIAL SCIENCE",55,20 ],[ "402","INFORMATION TECHNOLOGY",49,48 ]]},
+
+"29161203":{name:"VIDYA NAND KUMAR",mother:"DIPA DEVI",father:"CHANDRAMANI KUMAR MEHTA",dob:"01/01/2011",school:"R.K PUBLIC SCHOOL,SONPURWA GARHWA",
+marks:[[ "184","ENGLISH LNG & LIT",70,20 ],[ "085","HINDI COURSE-B",60,20 ],[ "241","MATHEMATICS",72,20 ],[ "086","SCIENCE",68,20 ],[ "087","SOCIAL SCIENCE",75,20 ],[ "402","INFORMATION TECHNOLOGY",48,43]]},
+
+"29161206":{name:"HIMANSHU KUMAR",mother:"......",father:"KRISHNA RAM",dob:"25/01/2009",school:"R.K PUBLIC SCHOOL,SONPURWA GARHWA",
+marks:[[ "184","ENGLISH LNG & LIT",58,20 ],[ "085","HINDI COURSE-B",62,20 ],[ "241","MATHEMATICS ",45,20 ],[ "086","SCIENCE",65,20 ],[ "087","SOCIAL SCIENCE",60,20 ],[ "402","INFORMATION TECHNOLOGY",45,40 ]]},
+
+"29161211":{name:"UJJWAL PRASHAD GUPTA",mother:"....",father:"......",dob:"17/08/2010",school:"R.K PUBLIC SCHOOL,SONPURWA GARHWA",
+marks:[[ "184","ENGLISH LNG & LIT",40,18 ],[ "085","HINDI COURSE-B",38,20 ],[ "241","MATHEMATICS ",07,18 ],[ "086","SCIENCE",11,18 ],[ "087","SOCIAL SCIENCE",03,20 ],[ "402","INFORMATION TECHNOLOGY",25,20 ]]},
+
+"29161231":{name:"SUHANI KAMLAPURI",mother:".......",father:".......",dob:"25/02/2009",school:"R.K PUBLIC SCHOOL,SONPURWA GARHWA",
+marks:[[ "184","ENGLISH LNG & LIT",75,20 ],[ "085","HINDI COURSE-B",75,20 ],[ "241","MATHEMATICS",66,20 ],[ "086","SCIENCE",52,20 ],[ "087","SOCIAL SCIENCE",63,20 ],[ "402","INFORMATION TECHNOLOGY",42,46 ]]},
+
+"101006":{name:"Aditya Mishra",mother:"Sarita Mishra",father:"Pradeep Mishra",dob:"14/06/2010",school:"Delhi Public School, Ranchi",
+marks:[[ "184","ENGLISH LNG & LIT",55,20 ],[ "085","HINDI COURSE-B",50,20 ],[ "241","MATHEMATICS BASIC",48,20 ],[ "086","SCIENCE",60,20 ],[ "087","SOCIAL SCIENCE",58,20 ],[ "402","INFORMATION TECHNOLOGY",62,20 ]]},
+
+"101007":{name:"Neha Yadav",mother:"Lalita Yadav",father:"Vijay Yadav",dob:"30/09/2010",school:"St. Xavier School, Kolkata",
+marks:[[ "184","ENGLISH LNG & LIT",65,20 ],[ "085","HINDI COURSE-B",59,20 ],[ "241","MATHEMATICS BASIC",70,20 ],[ "086","SCIENCE",66,20 ],[ "087","SOCIAL SCIENCE",72,20 ],[ "402","INFORMATION TECHNOLOGY",68,20 ]]},
+
+"101008":{name:"Arjun Patel",mother:"Rekha Patel",father:"Mahesh Patel",dob:"21/03/2011",school:"National Public School, Bhopal",
+marks:[[ "184","ENGLISH LNG & LIT",48,20 ],[ "085","HINDI COURSE-B",52,20 ],[ "241","MATHEMATICS BASIC",60,20 ],[ "086","SCIENCE",55,20 ],[ "087","SOCIAL SCIENCE",50,20 ],[ "402","INFORMATION TECHNOLOGY",58,20 ]]},
+
+"101009":{name:"Kiran Kumari",mother:"Shanti Kumari",father:"Ramesh Kumar",dob:"05/07/2010",school:"Holy Cross School, Varanasi",
+marks:[[ "184","ENGLISH LNG & LIT",35,20 ],[ "085","HINDI COURSE-B",33,20 ],[ "241","MATHEMATICS BASIC",40,20 ],[ "086","SCIENCE",45,20 ],[ "087","SOCIAL SCIENCE",38,20 ],[ "402","INFORMATION TECHNOLOGY",42,20 ]]},
+
+"101010":{name:"Vikas Chauhan",mother:"Geeta Chauhan",father:"Anil Chauhan",dob:"11/12/2010",school:"City Public School, Kanpur",
+marks:[[ "184","ENGLISH LNG & LIT",80,20 ],[ "085","HINDI COURSE-B",75,20 ],[ "241","MATHEMATICS BASIC",82,20 ],[ "086","SCIENCE",78,20 ],[ "087","SOCIAL SCIENCE",74,20 ],[ "402","INFORMATION TECHNOLOGY",85,20 ]]}
+};
+
+function showResult(){
+let roll=document.getElementById("roll").value;
+let student=students[roll];
+if(!student){ alert("Roll Number Not Found"); return; }
+
+document.getElementById("searchBox").style.display="none";
+document.getElementById("resultBox").style.display="block";
+
+document.getElementById("details").innerHTML=
+"<p><b>Roll No:</b> "+roll+"</p>"+
+"<p><b>Candidate Name:</b> "+student.name+"</p>"+
+"<p><b>Mother's Name:</b> "+student.mother+"</p>"+
+"<p><b>Father's Name:</b> "+student.father+"</p>"+
+"<p><b>Date of Birth:</b> "+student.dob+"</p>"+
+"<p><b>School's Name:</b> "+student.school+"</p>";
+
+let mainHTML="";
+let addHTML="";
+let pass=true;
+
+student.marks.forEach(function(sub,index){
+let total=sub[2]+sub[3];
+if(total<33){ pass=false; }
+
+let grade= total>=90?"A1":
+           total>=80?"A2":
+           total>=70?"B1":
+           total>=40?"C2":"E";
+
+let row="<tr>"+
+"<td>"+sub[0]+"</td>"+
+"<td style='text-align:left;padding-left:10px;'>"+sub[1]+"</td>"+
+"<td>"+String(sub[2]).padStart(3,'0')+"</td>"+
+"<td>"+String(sub[3]).padStart(3,'0')+"</td>"+
+"<td>"+String(total).padStart(3,'0')+"</td>"+
+"<td>"+grade+"</td>"+
+"</tr>";
+
+if(index<5){ mainHTML+=row; }
+else{ addHTML+=row; }
+});
+
+document.getElementById("mainSubjects").innerHTML=mainHTML;
+document.getElementById("additionalSubject").innerHTML=addHTML;
+document.getElementById("finalResult").innerHTML= pass?"Result : PASS":"Result : FAIL";
+}
+
+</script>
+
+</body>
+</html>
